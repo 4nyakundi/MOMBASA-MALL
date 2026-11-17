@@ -2,20 +2,14 @@
  'use strict';
  if(!document.body.classList.contains('gallery-page'))return;
  const scroller=document.querySelector('.subpage-content');
- const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
- const chapters=[...document.querySelectorAll('.gallery-chapters a')];
  let scheduled=false;
  function update(){
   scheduled=false;
   const max=scroller.scrollHeight-scroller.clientHeight;
   document.querySelector('.gallery-progress span').style.transform=`scaleX(${max?scroller.scrollTop/max:0})`;
-  let current=chapters[0];
-  chapters.forEach(link=>{const section=document.querySelector(link.hash);if(section.getBoundingClientRect().top-scroller.getBoundingClientRect().top<160)current=link});
-  chapters.forEach(link=>{if(link===current)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')});
  }
  scroller.addEventListener('scroll',()=>{if(!scheduled){scheduled=true;requestAnimationFrame(update)}},{passive:true});
  window.addEventListener('resize',update);document.addEventListener('lifestyle-content-updated',update);update();
- chapters.forEach(link=>link.addEventListener('click',event=>{event.preventDefault();document.querySelector(link.hash).scrollIntoView({behavior:reduced.matches?'auto':'smooth',block:'start'})}));
  const stage=document.querySelector('.gallery-viewer-stage');
  const zoom=document.getElementById('lightboxZoom');
  const thumbs=document.getElementById('galleryThumbnails');

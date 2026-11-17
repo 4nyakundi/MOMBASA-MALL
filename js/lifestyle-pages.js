@@ -106,7 +106,6 @@
       const category=document.createElement('small');category.textContent=item.category;caption.appendChild(category);
       button.append(img,caption);button.addEventListener('click',()=>openPhoto(index));grid.appendChild(button);
     });
-    $('galleryCount').textContent=visiblePhotos().length+' photos';
     document.dispatchEvent(new CustomEvent('lifestyle-content-updated'));
   }
   if(grid) {
