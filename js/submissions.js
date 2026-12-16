@@ -28,6 +28,13 @@
     data.numeric_id = Number(serverId);
     data.ref_code = result.ref_code;
     attempts.delete(fingerprint);
+    try {
+      if (typeof window.gtagSendEvent === 'function') {
+        window.gtagSendEvent();
+      } else if (typeof window.gtag === 'function') {
+        window.gtag('event', 'ads_conversion_Submit_lead_form_1', { form_type: type });
+      }
+    } catch {}
     if (typeof BroadcastChannel !== 'undefined') {
       const channel = new BroadcastChannel('mombasa_mall_sync_bus');
       channel.postMessage({ action: 'submission', entity: collectionName });
